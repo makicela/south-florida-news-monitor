@@ -95,5 +95,11 @@
     "feeds": [
       "https://www.sun-sentinel.com/feed/"
     ]
+  },
+  {
+    "name": "WPLG",
+    "group": "News outlets",
+    "website": "https://www.local10.com/.com/"
   }
 ]
+
