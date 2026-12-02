@@ -1,0 +1,99 @@
+[
+  {
+    "name": "CBS Miami",
+    "group": "News outlets",
+    "website": "https://www.cbsnews.com/miami/",
+    "feeds": [
+      "https://www.cbsnews.com/latest/rss/miami"
+    ],
+    "youtube": "UCXJryYh6xcW5iEeJGzK191A"
+  },
+  {
+    "name": "Only in Dade",
+    "group": "Community pages",
+    "website": "https://www.onlyindade.com/",
+    "discover": false,
+    "profiles": {
+      "Instagram": "https://www.instagram.com/onlyindade/"
+    }
+  },
+  {
+    "name": "WSVN",
+    "group": "News outlets",
+    "website": "https://wsvn.com/",
+    "feeds": [
+      "https://wsvn.com/news/local/feed/",
+      "https://wsvn.com/feed/"
+    ],
+    "youtube": "UCnquIO-KeazvWWR38jvdu0A"
+  },
+  {
+    "name": "Univision 23",
+    "group": "News outlets",
+    "website": "https://www.univision.com/local/miami-wltv",
+    "youtube": "UCWIlfUAeLIKxPO7c5TIPK_w"
+  },
+  {
+    "name": "Only in Broward",
+    "group": "Community pages"
+  },
+  {
+    "name": "Miami Herald",
+    "group": "News outlets",
+    "website": "https://www.miamiherald.com/news/local/",
+    "youtube": "UC7Ij5ZCf2E9GmZ86cIw3vVg"
+  },
+  {
+    "name": "El Nuevo Herald",
+    "group": "News outlets",
+    "website": "https://www.elnuevoherald.com/"
+  },
+  {
+    "name": "CiberCuba",
+    "group": "Cuba & diaspora",
+    "website": "https://www.cibercuba.com/",
+    "feeds": [
+      "https://www.cibercuba.com/rss.xml"
+    ]
+  },
+  {
+    "name": "Cuba Debate",
+    "group": "Cuba & diaspora",
+    "website": "https://www.cubadebate.cu/",
+    "feeds": [
+      "https://www.cubadebate.cu/feed/"
+    ]
+  },
+  {
+    "name": "Hialeah Police Department",
+    "group": "Public safety",
+    "website": "https://www.hialeahfl.gov/1245/Press-Releases",
+    "discover": false
+  },
+  {
+    "name": "MDSO",
+    "group": "Public safety",
+    "website": "https://www.mdso.com/",
+    "search": "Miami-Dade Sheriff's Office",
+    "youtube": "UCH8W3L7MP85cfU63LbUNPFQ"
+  },
+  {
+    "name": "BSO",
+    "group": "Public safety",
+    "website": "https://www.sheriff.org/",
+    "search": "Broward Sheriff's Office"
+  },
+  {
+    "name": "Que pasa en doral",
+    "group": "Community pages",
+    "search": "Que Pasa en Doral"
+  },
+  {
+    "name": "Sun Sentinel",
+    "group": "News outlets",
+    "website": "https://www.sun-sentinel.com/",
+    "feeds": [
+      "https://www.sun-sentinel.com/feed/"
+    ]
+  }
+]
