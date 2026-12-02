@@ -1,0 +1,60 @@
+name: Collect and publish newsroom monitor
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Offset from the top of the hour; see README for other schedules.
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: newsroom-monitor-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Restore rolling archive
+        uses: actions/cache/restore@v4
+        with:
+          path: .archive/monitor.sqlite3
+          key: newsroom-posts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            newsroom-posts-v1-
+      - name: Collect approved feeds
+        env:
+          SOCIAL_FEEDS_JSON: ${{ secrets.SOCIAL_FEEDS_JSON }}
+        run: python3 collect.py
+      - name: Save rolling archive
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .archive/monitor.sqlite3
+          key: newsroom-posts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload static website only
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
